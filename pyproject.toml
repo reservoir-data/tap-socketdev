@@ -116,7 +116,7 @@ env_list = [
 [tool.tox.env.dependencies]
 description = "check for unused, missing and transitive dependencies"
 dependency_groups = [ "dev" ]
-commands = [ [ "deptry", "." ] ]
+commands = [ [ "deptry", "src" ] ]
 labels = [ "check" ]
 [tool.tox.env.test]
 description = "run tests on Python {py_dot_ver}"
@@ -124,8 +124,8 @@ description = "run tests on Python {py_dot_ver}"
 description = "type checks"
 dependency_groups = [ "testing", "typing" ]
 commands = [
-  [ "mypy", "tap_socketdev", "tests" ],
-  [ "ty", "check", "tap_socketdev", "tests" ],
+  [ "mypy", "src", "tests" ],
+  [ "ty", "check", "src", "tests" ],
 ]
 labels = [ "check" ]
 [tool.tox.env_run_base]

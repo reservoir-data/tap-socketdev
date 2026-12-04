@@ -9,7 +9,7 @@
             "type": "python",
             "request": "launch",
             "cwd": "${workspaceFolder}",
-            "program": "tap_socketdev",
+            "program": "src/tap_socketdev",
             "justMyCode": false,
             "args": [
                 "--config",

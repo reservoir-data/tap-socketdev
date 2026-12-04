@@ -24,12 +24,6 @@ jobs:
     with:
       test-vars: |
         PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1
-      runtime-paths: |
-        tap_socketdev/**
-        tests/**
-        pyproject.toml
-        uv.lock
-        .github/workflows/**
     secrets:
       test-env: |
         TAP_SOCKETDEV_API_KEY=${{ secrets.TAP_SOCKETDEV_API_KEY }}
