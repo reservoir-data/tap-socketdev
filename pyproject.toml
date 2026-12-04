@@ -40,6 +40,7 @@ tap-socketdev = "tap_socketdev.tap:TapSocketDev.cli"
 
 [dependency-groups]
 dev = [
+  "deptry>=0.25",
   { include-group = "testing" },
   { include-group = "typing" },
 ]
@@ -74,9 +75,6 @@ ignore = [
   "FIX002", # line-contains-todo
   "ISC001", # single-line-implicit-string-concatenation
 ]
-per-file-ignores."noxfile.py" = [
-  "ANN",
-]
 per-file-ignores."tests/*" = [
   "ANN201", # missing-return-type-public-function
   "INP001", # implicit-namespace-package
@@ -107,3 +105,31 @@ log_level = "INFO"
 minversion = "9"
 strict = true
 testpaths = [ "tests" ]
+
+[tool.tox]
+requires = [ "tox>=4.55", "tox-uv>=1.35" ]
+env_list = [
+  "dependencies",
+  "test",
+  "typing",
+]
+[tool.tox.env.dependencies]
+description = "check for unused, missing and transitive dependencies"
+dependency_groups = [ "dev" ]
+commands = [ [ "deptry", "." ] ]
+labels = [ "check" ]
+[tool.tox.env.test]
+description = "run tests on Python {py_dot_ver}"
+[tool.tox.env.typing]
+description = "type checks"
+dependency_groups = [ "testing", "typing" ]
+commands = [
+  [ "mypy", "tap_socketdev", "tests" ],
+  [ "ty", "check", "tap_socketdev", "tests" ],
+]
+labels = [ "check" ]
+[tool.tox.env_run_base]
+runner = "uv-venv-lock-runner"
+dependency_groups = [ "ci", "testing" ]
+pass_env = [ "TAP_SOCKETDEV_*" ]
+commands = [ [ "pytest", { replace = "posargs", default = [ "tests" ], extend = true } ] ]
